@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Analyze Resume - ResForge</title>
+
+    <link rel="stylesheet" href="Style.css">
+    <link rel="stylesheet" href="analyze.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header class="navbar">
+
+    <div class="nav-inner">
+
+        <div class="logo">ResForge</div>
+
+        <nav class="nav-links">
+
+            <a href="home.html">Home</a>
+
+            <a href="about.html">About</a>
+
+            <a
+                href="signup.html"
+                id="signupLink"
+                class="btn-secondary small"
+            >
+                Sign Up
+            </a>
+
+            <a
+                href="login.html"
+                id="loginLink"
+                class="btn-primary small"
+            >
+                Log In
+            </a>
+
+            <div class="user-section">
+
+                <span
+                    id="userEmail"
+                    class="muted"
+                ></span>
+
+                <a
+                    href="#"
+                    id="logoutBtn"
+                    class="btn-secondary small"
+                >
+                    Logout
+                </a>
+
+            </div>
+
+        </nav>
+
+    </div>
+
+</header>
+
+<!-- ================= DASHBOARD ================= -->
+<div class="dashboard">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar">
+
+        <div class="sidebar-header">
+
+            <span class="sidebar-icon">📄</span>
+
+            <h2>Resume Input</h2>
+
+        </div>
+
+        <!-- FORM -->
+        <form id="analyzeForm">
+
+            <!-- FILE -->
+            <div class="form-group">
+
+                <label>Upload Resume</label>
+
+                <div id="dropZone">
+
+                    <span class="drop-icon">⬆️</span>
+
+                    <span>Drop PDF/DOCX here</span>
+
+                    <span class="drop-sub">
+                        or click to browse
+                    </span>
+
+                </div>
+
+                <p
+                    id="fileStatus"
+                    class="muted small"
+                ></p>
+
+                <input
+                    type="file"
+                    id="fileInput"
+                    accept=".pdf,.docx"
+                    hidden
+                    required
+                >
+
+            </div>
+
+            <!-- ROLE -->
+            <div class="form-group">
+
+                <label>Target Role</label>
+
+                <input
+                    id="role"
+                    type="text"
+                    placeholder="e.g., Data Analyst"
+                    required
+                >
+
+            </div>
+
+            <!-- BUTTON -->
+            <button
+                type="submit"
+                class="btn-analyze"
+            >
+
+                <span class="btn-text">
+                    Analyze Resume
+                </span>
+
+                <span class="btn-icon">→</span>
+
+            </button>
+
+        </form>
+
+        <!-- TIPS -->
+        <div class="sidebar-tips">
+
+            <p class="tip-title">
+                💡 Quick Tips
+            </p>
+
+            <p>• Use PDF for best parsing</p>
+
+            <p>• Include measurable numbers</p>
+
+            <p>• Match role keywords</p>
+
+        </div>
+
+    </aside>
+
+    <!-- ================= MAIN ================= -->
+    <main class="dash-main">
+
+        <!-- EMPTY STATE -->
+        <div
+            id="emptyState"
+            class="empty-state"
+        >
+
+            <div class="empty-icon">
+                📊
+            </div>
+
+            <h3>Your Resume Dashboard</h3>
+
+            <p>
+                Upload your resume and select a target role
+                to see your full analysis here
+            </p>
+
+        </div>
+
+        <!-- ================= RESULTS ================= -->
+        <div
+            id="results"
+            class="hidden-results"
+        >
+
+            <!-- ================= KPI ROW ================= -->
+            <div class="kpi-row">
+
+                <!-- SCORE -->
+                <div class="kpi-card kpi-score">
+
+                    <span class="kpi-label">
+                        Resume Score
+                    </span>
+
+                    <span
+                        class="kpi-value"
+                        id="score"
+                    >
+                        —
+                    </span>
+
+                    <span class="kpi-sub">
+                        out of 100
+                    </span>
+
+                </div>
+
+                <!-- ATS -->
+                <div class="kpi-card kpi-ats">
+
+                    <span class="kpi-label">
+                        ATS Score
+                    </span>
+
+                    <span
+                        class="kpi-value"
+                        id="atsScore"
+                    >
+                        —
+                    </span>
+
+                    <span class="kpi-sub">
+                        applicant tracking
+                    </span>
+
+                </div>
+
+                <!-- EXPERIENCE -->
+                <div class="kpi-card kpi-exp">
+
+                    <span class="kpi-label">
+                        Experience Level
+                    </span>
+
+                    <span
+                        class="kpi-value kpi-text"
+                        id="experience"
+                    >
+                        —
+                    </span>
+
+                    <span class="kpi-sub">
+                        detected level
+                    </span>
+
+                </div>
+
+                <!-- WORD COUNT -->
+                <div class="kpi-card kpi-words">
+
+                    <span class="kpi-label">
+                        Word Count
+                    </span>
+
+                    <span
+                        class="kpi-value kpi-neutral"
+                        id="wordCount"
+                    >
+                        —
+                    </span>
+
+                    <span class="kpi-sub">
+                        resume length
+                    </span>
+
+                </div>
+
+            </div>
+
+            <!-- ================= BREAKDOWN + SKILLS ================= -->
+            <div class="dash-row row-2">
+
+                <!-- BREAKDOWN -->
+                <div class="dash-card card-breakdown">
+
+                    <div class="card-header">
+
+                        <span class="card-icon">
+                            📊
+                        </span>
+
+                        <h3>Score Breakdown</h3>
+
+                    </div>
+
+                    <div
+                        id="scoreBreakdown"
+                        class="breakdown-list"
+                    ></div>
+
+                </div>
+
+                <!-- MATCHED -->
+                <div class="dash-card card-matched">
+
+                    <div class="card-header">
+
+                        <span class="card-icon">
+                            ✅
+                        </span>
+
+                        <h3>Matched Skills</h3>
+
+                        <span
+                            class="badge badge-green"
+                            id="matchedCount"
+                        >
+                            0
+                        </span>
+
+                    </div>
+
+                    <ul
+                        id="matchedSkills"
+                        class="skill-list"
+                    ></ul>
+
+                </div>
+
+                <!-- MISSING -->
+                <div class="dash-card card-missing">
+
+                    <div class="card-header">
+
+                        <span class="card-icon">
+                            ❌
+                        </span>
+
+                        <h3>Missing Skills</h3>
+
+                        <span
+                            class="badge badge-red"
+                            id="missingCount"
+                        >
+                            0
+                        </span>
+
+                    </div>
+
+                    <ul
+                        id="missingSkills"
+                        class="skill-list"
+                    ></ul>
+
+                </div>
+
+            </div>
+
+            <!-- ================= INSIGHTS ================= -->
+            <div class="dash-row row-3">
+
+                <!-- STRENGTHS -->
+                <div class="dash-card card-strengths">
+
+                    <div class="card-header">
+
+                        <span class="card-icon">
+                            💪
+                        </span>
+
+                        <h3>Strengths</h3>
+
+                    </div>
+
+                    <ul
+                        id="strengths"
+                        class="insight-list"
+                    ></ul>
+
+                </div>
+
+                <!-- WEAKNESSES -->
+                <div class="dash-card card-weaknesses">
+
+                    <div class="card-header">
+
+                        <span class="card-icon">
+                            ⚠️
+                        </span>
+
+                        <h3>Weaknesses</h3>
+
+                    </div>
+
+                    <ul
+                        id="weaknesses"
+                        class="insight-list"
+                    ></ul>
+
+                </div>
+
+            </div>
+
+            <!-- ================= SUGGESTIONS ================= -->
+            <div class="dash-row row-4">
+
+                <div class="dash-card card-suggestions">
+
+                    <div class="card-header">
+
+                        <span class="card-icon">
+                            💡
+                        </span>
+
+                        <h3>
+                            Suggestions to Improve Your Score
+                        </h3>
+
+                        <span
+                            class="badge badge-yellow"
+                            id="suggestionsCount"
+                        >
+                            0
+                        </span>
+
+                    </div>
+
+                    <div
+                        id="suggestions"
+                        class="suggestions-grid"
+                    ></div>
+
+                </div>
+
+            </div>
+
+            <!-- ================= ATS ISSUES ================= -->
+            <div
+                id="atsIssuesRow"
+                class="dash-row row-5 hidden"
+            >
+
+                <div class="dash-card card-ats">
+
+                    <div class="card-header">
+
+                        <span class="card-icon">
+                            🤖
+                        </span>
+
+                        <h3>ATS Issues</h3>
+
+                    </div>
+
+                    <ul
+                        id="atsIssues"
+                        class="insight-list"
+                    ></ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

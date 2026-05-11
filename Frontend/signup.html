@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign Up - ResForge</title>
+
+    <!-- GLOBAL + AUTH CSS -->
+    <link rel="stylesheet" href="Style.css">
+    <link rel="stylesheet" href="auth.css">
+
+    <!-- FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header class="navbar">
+    <div class="container nav-inner">
+
+        <div class="logo">ResForge</div>
+
+        <nav class="nav-links">
+            <a href="home.html">Home</a>
+            <a href="about.html">About</a>
+
+            <a href="signup.html" class="btn-primary small">Sign Up</a>
+            <a href="login.html" class="btn-secondary small">Log In</a>
+        </nav>
+
+    </div>
+</header>
+
+<!-- ================= SIGNUP ================= -->
+<section class="auth-wrapper">
+
+    <div class="card auth-card">
+
+        <h2>Create Account</h2>
+        <p class="muted">Start building better resumes</p>
+
+        <form id="signupForm">
+
+  <div class="form-group">
+    <label>Email Address</label>
+    <input type="email" id="signupEmail" placeholder="Enter your email" required>
+  </div>
+
+  <div class="form-group">
+    <label>Password</label>
+    <input type="password" id="signupPassword" placeholder="Enter your password" required>
+  </div>
+
+  <button type="submit" class="btn btn-primary submit-btn">
+    Sign Up
+  </button>
+
+</form>
+
+        <p class="auth-switch">
+            Already have an account?
+            <a href="login.html">Log In</a>
+        </p>
+
+    </div>
+
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

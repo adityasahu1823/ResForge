@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ResForge</title>
+
+    <!-- GLOBAL STYLE -->
+    <link rel="stylesheet" href="Style.css">
+
+    <!-- PAGE STYLE -->
+    <link rel="stylesheet" href="home.css">
+
+    <!-- FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- 🔷 NAVBAR -->
+<header class="navbar">
+    <div class="container nav-inner">
+        <div class="logo">ResForge</div>
+
+        <nav class="nav-links">
+            <a href="home.html">Home</a>
+            <a href="about.html">About</a>
+
+            <!-- ✅ ADD IDS HERE -->
+            <a href="signup.html" id="signupLink" class="btn-outline">Sign Up</a>
+            <a href="login.html" id="loginLink" class="btn-primary small">Log In</a>
+
+            <!-- ✅ LOGOUT -->
+            <button id="logoutBtn" class="btn-primary small" style="display:none;">
+                Logout
+            </button>
+        </nav>
+    </div>
+</header>
+
+<!-- 🔶 HERO -->
+<section class="hero">
+    <div class="container hero-inner">
+
+        <!-- LEFT -->
+        <div class="hero-left">
+            <h1>
+                Smart Resume <span class="gradient-text">Analyzer & Builder</span>
+            </h1>
+
+            <p class="hero-sub">
+                Upload your resume, analyze skill gaps, get optimization suggestions,
+                and build a professional job-ready resume.
+            </p>
+
+            <div class="hero-buttons">
+                <button class="btn btn-primary"
+                    onclick="window.location.href='analyze.html'">
+                    Analyze Resume
+                </button>
+
+                <button class="btn btn-secondary"
+                    onclick="window.location.href='build.html'">
+                    Build Resume
+                </button>
+            </div>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="hero-right">
+            <div class="card resume-preview">
+                <h3>Akshat Khede</h3>
+                <p class="role">Software Developer</p>
+
+                <h4>Skills</h4>
+                <div class="skills">
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">Node.js</span>
+                    <span class="tag">HTML & CSS</span>
+                </div>
+
+                <h4>Experience</h4>
+                <p class="exp">2+ years in web development</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- 🧩 FEATURES -->
+<section class="features">
+    <div class="container">
+
+        <h2 class="section-title">Powerful Features</h2>
+
+        <div class="features-grid">
+
+            <div class="card feature-card">
+                <h3>📊 Resume Score</h3>
+                <p>Get detailed scoring based on industry standards.</p>
+            </div>
+
+            <div class="card feature-card">
+                <h3>🧠 Skill Detection</h3>
+                <p>Automatically detect key skills from your resume.</p>
+            </div>
+
+            <div class="card feature-card">
+                <h3>🚀 Smart Suggestions</h3>
+                <p>Improve your resume with AI-driven recommendations.</p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- 🔻 FOOTER -->
+<footer class="footer">
+    <div class="container footer-inner">
+
+        <div>
+            <h3>ResForge</h3>
+            <p class="muted">Smart Resume Analyzer & Builder</p>
+        </div>
+
+        <div>
+            <h4>Contact</h4>
+            <p>Email: support@resforge.com</p>
+            <p>Phone: +91-XXXXXXXXXX</p>
+        </div>
+
+        <div>
+            <h4>Info</h4>
+            <p>Privacy Policy</p>
+            <p>Terms & Conditions</p>
+        </div>
+
+    </div>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
